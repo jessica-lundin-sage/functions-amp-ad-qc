@@ -529,8 +529,8 @@ select_technical_vars <- function(counts,
   
   ## 2. log2 CPM + PCA 
   # same as log2(edgeR::cpm(counts) + 1) for a plain matrix
-  log_counts <- log2(t(t(counts) / colSums(counts)) * 1e6 + 1)
-  
+#  log_counts <- log2(t(t(counts) / colSums(counts)) * 1e6 + 1)
+  log_counts <- counts # input cqn noramlized log2 counts (cqn_E)
   gene_vars <- apply(log_counts, 1, var)
   gene_vars <- gene_vars[gene_vars > 0]                     # scale. = TRUE fails on constant genes
   top_genes <- names(head(sort(gene_vars, decreasing = TRUE), n_top_genes))
